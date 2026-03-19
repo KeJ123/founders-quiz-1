@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Which Tech Founder Are You?</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            background: #f5f5f7;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 24px;
+            max-width: 680px;
+            width: 100%;
+            padding: 52px 48px;
+            box-shadow: 0 2px 24px rgba(0,0,0,0.07);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* ── Start Screen ── */
+        #startScreen { text-align: center; }
+
+        .hero-emoji { font-size: 72px; display: block; margin-bottom: 24px; }
+
+        h1 {
+            font-size: 30px;
+            font-weight: 700;
+            color: #1d1d1f;
+            margin-bottom: 14px;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            color: #6e6e73;
+            font-size: 17px;
+            line-height: 1.6;
+            margin-bottom: 40px;
+            max-width: 420px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .founders-preview {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .founder-chip {
+            background: #f5f5f7;
+            color: #3d3d3f;
+            padding: 7px 16px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background: #1d1d1f;
+            color: white;
+            border: none;
+            border-radius: 100px;
+            padding: 16px 44px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.1s;
+            letter-spacing: -0.1px;
+        }
+
+        .btn-primary:hover { opacity: 0.82; }
+        .btn-primary:active { transform: scale(0.98); }
+
+        /* ── Quiz Screen ── */
+        #quizScreen { display: none; }
+
+        .progress-track {
+            height: 3px;
+            background: #ebebeb;
+            border-radius: 2px;
+            margin-bottom: 44px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #1d1d1f;
+            border-radius: 2px;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            width: 0%;
+        }
+
+        .q-meta {
+            font-size: 12px;
+            font-weight: 600;
+            color: #aeaeb2;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 14px;
+        }
+
+        .q-text {
+            font-size: 21px;
+            font-weight: 600;
+            color: #1d1d1f;
+            line-height: 1.45;
+            margin-bottom: 30px;
+            letter-spacing: -0.3px;
+        }
+
+        .options { display: flex; flex-direction: column; gap: 10px; }
+
+        .option {
+            padding: 16px 20px;
+            border: 1.5px solid #e5e5e7;
+            border-radius: 14px;
+            cursor: pointer;
+            font-size: 15px;
+            color: #3d3d3f;
+            line-height: 1.45;
+            transition: border-color 0.15s, background 0.15s, color 0.15s, transform 0.1s;
+            text-align: left;
+            background: white;
+        }
+
+        .option:hover {
+            border-color: #1d1d1f;
+            background: #fafafa;
+        }
+
+        .option:active { transform: scale(0.99); }
+
+        .option.selected {
+            border-color: #1d1d1f;
+            background: #1d1d1f;
+            color: white;
+        }
+
+        /* ── Result Screen ── */
+        #resultScreen { display: none; text-align: center; }
+
+        .result-emoji {
+            font-size: 72px;
+            display: block;
+            margin-bottom: 18px;
+        }
+
+        .result-name {
+            font-size: 34px;
+            font-weight: 700;
+            color: #1d1d1f;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .result-orgs {
+            font-size: 14px;
+            color: #aeaeb2;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            margin-bottom: 30px;
+        }
+
+        .result-desc {
+            font-size: 17px;
+            color: #3d3d3f;
+            line-height: 1.75;
+            text-align: left;
+            margin-bottom: 28px;
+        }
+
+        .traits {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+
+        .trait {
+            background: #f0f0ff;
+            color: #4040b8;
+            padding: 7px 18px;
+            border-radius: 100px;
+            font-size: 13.5px;
+            font-weight: 500;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-share {
+            background: #1d1d1f;
+            color: white;
+            border: none;
+            border-radius: 100px;
+            padding: 14px 30px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .btn-share:hover { opacity: 0.82; }
+
+        .btn-retake {
+            background: white;
+            color: #1d1d1f;
+            border: 1.5px solid #d0d0d5;
+            border-radius: 100px;
+            padding: 14px 30px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: border-color 0.15s, background 0.15s;
+        }
+
+        .btn-retake:hover {
+            border-color: #1d1d1f;
+            background: #f9f9f9;
+        }
+
+        .copied-toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(0);
+            background: #1d1d1f;
+            color: white;
+            padding: 10px 22px;
+            border-radius: 100px;
+            font-size: 14px;
+            font-weight: 500;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 999;
+        }
+
+        .copied-toast.show { opacity: 1; }
+
+        /* Animations */
+        .slide-in {
+            animation: slideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1) both;
+        }
+
+        .option { opacity: 0; animation: optionIn 0.25s cubic-bezier(0.4, 0, 0.2, 1) both; }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(14px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes optionIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 560px) {
+            .card { padding: 36px 24px; }
+            h1 { font-size: 26px; }
+            .q-text { font-size: 18px; }
+            .result-name { font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+
+    <!-- ── START ── -->
+    <div id="startScreen">
+        <span class="hero-emoji">🧠</span>
+        <h1>Which Tech Founder Are You?</h1>
+        <p class="subtitle">10 questions. Match your thinking style and risk tolerance to the founders shaping the world.</p>
+        <div class="founders-preview">
+            <span class="founder-chip">🚀 Elon Musk</span>
+            <span class="founder-chip">🧠 Sam Altman</span>
+            <span class="founder-chip">⚡ Jensen Huang</span>
+            <span class="founder-chip">♟️ Demis Hassabis</span>
+            <span class="founder-chip">📱 Mark Zuckerberg</span>
+            <span class="founder-chip">🏠 Brian Chesky</span>
+            <span class="founder-chip">🔧 Patrick Collison</span>
+            <span class="founder-chip">₿ Balaji Srinivasan</span>
+        </div>
+        <button class="btn-primary" onclick="startQuiz()">Find out →</button>
+    </div>
+
+    <!-- ── QUIZ ── -->
+    <div id="quizScreen">
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="q-meta" id="qMeta"></div>
+        <div class="q-text" id="qText"></div>
+        <div class="options" id="optionsList"></div>
+    </div>
+
+    <!-- ── RESULT ── -->
+    <div id="resultScreen">
+        <span class="result-emoji" id="rEmoji"></span>
+        <div class="result-name" id="rName"></div>
+        <div class="result-orgs" id="rOrgs"></div>
+        <div class="result-desc" id="rDesc"></div>
+        <div class="traits" id="rTraits"></div>
+        <div class="actions">
+            <button class="btn-share" onclick="shareResult()">Copy &amp; share</button>
+            <button class="btn-retake" onclick="retake()">Retake the quiz</button>
+        </div>
+    </div>
+
+</div>
+
+<div class="copied-toast" id="toast">Copied to clipboard!</div>
+
+<script>
+const FOUNDERS = {
+    elon: {
+        name: "Elon Musk",
+        emoji: "🚀",
+        orgs: "Tesla · SpaceX · xAI",
+        traits: ["First-principles thinker", "Moonshot gambler", "Mission-driven", "Relentless"],
+        desc: "You don't just think outside the box — you question whether the box should exist at all. You reason from first principles, make bets that look insane from the outside, and are propelled by a mission so large it gives you permission to ignore conventional wisdom. You thrive under pressure, work harder than anyone around you, and treat civilization-scale problems as personal responsibilities."
+    },
+    sam: {
+        name: "Sam Altman",
+        emoji: "🧠",
+        orgs: "OpenAI · YC",
+        traits: ["Strategic", "Networked", "Visionary", "Politically sharp"],
+        desc: "You're the connector — the one who sees where the world is going and quietly positions yourself at the center of it. You build trust, cultivate networks, and move with a calm confidence that makes people want to follow you. You think in decades while executing in sprints, and your superpower is making the right relationships before you need them."
+    },
+    jensen: {
+        name: "Jensen Huang",
+        emoji: "⚡",
+        orgs: "NVIDIA",
+        traits: ["Patient architect", "Technical depth", "Long-game player", "Infrastructure builder"],
+        desc: "You're playing chess while everyone else plays checkers. You think in platforms — building things that become indispensable before most people realize they need them. You're deeply technical, almost impossibly patient, and you have an uncanny ability to identify which bets compound over decades. The world runs on infrastructure you started building 15 years ago."
+    },
+    demis: {
+        name: "Demis Hassabis",
+        emoji: "♟️",
+        orgs: "Google DeepMind",
+        traits: ["Scientific rigor", "Chess-player mindset", "Research-first", "Systematically deep"],
+        desc: "You approach every problem like a scientist and every challenge like a chess match. You have the rare ability to hold enormous complexity in your mind, move slowly when others rush, and arrive at breakthroughs through systematic exploration rather than gut instinct. Your superpower is depth — you'll out-research, out-think, and out-wait anyone."
+    },
+    zuck: {
+        name: "Mark Zuckerberg",
+        emoji: "📱",
+        orgs: "Meta",
+        traits: ["Move fast", "Data-driven", "Relentless", "Builder"],
+        desc: "You're a builder at your core — the kind who doesn't wait for permission, measures everything, and simply outworks the competition. You have an almost mechanical ability to learn, adapt, and improve. When you pick a direction, you go all in and you don't stop until you've won. People underestimate you, and you use that."
+    },
+    brian: {
+        name: "Brian Chesky",
+        emoji: "🏠",
+        orgs: "Airbnb",
+        traits: ["Design thinker", "Community builder", "Reinventor", "Storyteller"],
+        desc: "You see the human experience in everything. You're obsessed with design not as aesthetics but as empathy — the art of making people feel something. You're at your best when reinventing a category everyone thought was finished, and you lead by rallying a community around a shared story. Your greatest wins have come from crisis."
+    },
+    patrick: {
+        name: "Patrick Collison",
+        emoji: "🔧",
+        orgs: "Stripe",
+        traits: ["Systems thinker", "Progress optimist", "Infrastructure builder", "Intellectual"],
+        desc: "You're an optimist who builds. You believe the world can be dramatically better and you're willing to do the unsexy, unglamorous, long-term work to make it so. You're drawn to infrastructure — the invisible plumbing that everything else runs on — and you read more books a month than most people do a year. You measure progress in decades."
+    },
+    balaji: {
+        name: "Balaji Srinivasan",
+        emoji: "₿",
+        orgs: "Coinbase · a16z",
+        traits: ["Contrarian", "Network-state thinker", "Exit strategist", "Tech maximalist"],
+        desc: "You see the map when others only see the territory. You're drawn to asymmetric ideas — the ones that sound crazy until they're obvious. You believe in building parallel systems rather than reforming broken ones, and you have a gift for synthesizing technology, economics, and geopolitics into a single coherent worldview that's usually five years early."
+    }
+};
+
+const QUESTIONS = [
+    {
+        text: "When you hit a problem that seems impossible, your first move is...",
+        options: [
+            { text: "Break it to first principles — what do physics and math actually allow?", scores: { elon: 3 } },
+            { text: "Map the landscape — who's working on this and where are the leverage points?", scores: { sam: 3, balaji: 1 } },
+            { text: "Research obsessively — read everything until you find the insight others missed", scores: { demis: 3, patrick: 1 } },
+            { text: "Ship a rough prototype, get real-world data, and iterate fast", scores: { zuck: 3, brian: 1 } }
+        ]
+    },
+    {
+        text: "Your single greatest competitive advantage is...",
+        options: [
+            { text: "Raw willpower — you'll simply outwork everyone in the room", scores: { elon: 2, zuck: 2 } },
+            { text: "Network and positioning — you know the right people before you need them", scores: { sam: 3 } },
+            { text: "Scientific depth — you'll out-research and out-think anyone", scores: { demis: 3 } },
+            { text: "Infrastructure thinking — you build the thing underneath the thing", scores: { jensen: 3, patrick: 2 } }
+        ]
+    },
+    {
+        text: "Your relationship with risk looks like...",
+        options: [
+            { text: "Embrace it fully — the bigger the bet, the more interesting the game", scores: { elon: 3, balaji: 1 } },
+            { text: "Manage it — control the narrative, build the right alliances, reduce unknowns", scores: { sam: 3 } },
+            { text: "Minimize it — do the research, build the model, act only when you're confident", scores: { demis: 3, jensen: 1 } },
+            { text: "Seek asymmetry — find bets with high upside and thoughtfully limited downside", scores: { patrick: 3, balaji: 2 } }
+        ]
+    },
+    {
+        text: "People who have worked closely with you would say...",
+        options: [
+            { text: "\"Intense and demanding — but I learned more in a year than I would in a decade elsewhere\"", scores: { elon: 3 } },
+            { text: "\"Calm, but sharp — they always seemed to know something you didn't\"", scores: { sam: 3 } },
+            { text: "\"Methodical and deep — never rushed, but when they moved, it was precise\"", scores: { demis: 3, jensen: 1 } },
+            { text: "\"Fast and data-driven — opinions had to survive numbers to exist\"", scores: { zuck: 3 } }
+        ]
+    },
+    {
+        text: "Left to your own devices, you naturally talk about...",
+        options: [
+            { text: "Physics, rockets, and what human civilization could look like in 100 years", scores: { elon: 3 } },
+            { text: "AGI timelines, power dynamics, and the future of intelligence", scores: { sam: 3, demis: 1 } },
+            { text: "Game theory, neuroscience, and the architecture of the mind", scores: { demis: 3 } },
+            { text: "Compute scaling, infrastructure economics, and the history of technological progress", scores: { jensen: 2, patrick: 3 } }
+        ]
+    },
+    {
+        text: "When you consume news, you're most drawn to...",
+        options: [
+            { text: "Scientific breakthroughs — physics, energy, biology, space", scores: { elon: 3 } },
+            { text: "Geopolitics and power — who's rising, who's losing, what's quietly shifting", scores: { sam: 2, balaji: 3 } },
+            { text: "Research papers — AI, neuroscience, complex systems", scores: { demis: 3, patrick: 1 } },
+            { text: "Product launches and platform battles — who's winning the market", scores: { zuck: 3, brian: 1 } }
+        ]
+    },
+    {
+        text: "When you fail big, you...",
+        options: [
+            { text: "Get angrier, go harder, and come back with something even bigger", scores: { elon: 3 } },
+            { text: "Reframe it publicly, extract the lesson, and reposition for the next bet", scores: { sam: 3, balaji: 1 } },
+            { text: "Analyze it like a scientist — update the model and adjust the approach", scores: { demis: 3 } },
+            { text: "Look at the data — what were users telling you that you weren't listening to?", scores: { zuck: 3, brian: 2 } }
+        ]
+    },
+    {
+        text: "Your relationship with the spotlight is...",
+        options: [
+            { text: "You own it — attention is a tool and you know exactly how to use it", scores: { elon: 3, balaji: 1 } },
+            { text: "Strategic — you say the right things at precisely the right moments", scores: { sam: 3 } },
+            { text: "Minimal — let the work speak; you'd rather be in the lab than on stage", scores: { demis: 3, jensen: 2 } },
+            { text: "Designed — messaging is a product and you're always in product mode", scores: { zuck: 3 } }
+        ]
+    },
+    {
+        text: "The legacy you most want to leave is...",
+        options: [
+            { text: "Making humanity multi-planetary — ensuring civilization actually survives long-term", scores: { elon: 3 } },
+            { text: "Ensuring that AI benefits everyone, not just the powerful few", scores: { sam: 3 } },
+            { text: "Creating genuine AGI — understanding and replicating the nature of intelligence itself", scores: { demis: 3 } },
+            { text: "Infrastructure so foundational that the world quietly runs on what you built", scores: { jensen: 2, patrick: 3 } }
+        ]
+    },
+    {
+        text: "If you could only build one thing, you'd choose...",
+        options: [
+            { text: "A company that transforms the physical world — rockets, energy, transport", scores: { elon: 3 } },
+            { text: "The lab or platform shaping the most important technology of the century", scores: { sam: 3, demis: 1 } },
+            { text: "The infrastructure layer that the next generation of companies runs on", scores: { jensen: 3, patrick: 2 } },
+            { text: "An experience that fundamentally reinvents how people connect and live", scores: { brian: 3, zuck: 1 } }
+        ]
+    }
+];
+
+let scores = {};
+let current = 0;
+let locked = false;
+
+function startQuiz() {
+    scores = {};
+    Object.keys(FOUNDERS).forEach(k => scores[k] = 0);
+    current = 0;
+    locked = false;
+
+    show('quizScreen');
+    hide('startScreen');
+    renderQ();
+}
+
+function renderQ() {
+    locked = false;
+    const q = QUESTIONS[current];
+    const pct = (current / QUESTIONS.length) * 100;
+
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('qMeta').textContent = `Question ${current + 1} of ${QUESTIONS.length}`;
+
+    const qTextEl = document.getElementById('qText');
+    qTextEl.textContent = q.text;
+    qTextEl.classList.remove('slide-in');
+    void qTextEl.offsetWidth;
+    qTextEl.classList.add('slide-in');
+
+    const list = document.getElementById('optionsList');
+    list.innerHTML = '';
+    q.options.forEach((opt, i) => {
+        const el = document.createElement('button');
+        el.className = 'option';
+        el.textContent = opt.text;
+        el.style.animationDelay = (i * 0.06) + 's';
+        el.onclick = () => pick(el, i);
+        list.appendChild(el);
+    });
+}
+
+function pick(el, idx) {
+    if (locked) return;
+    locked = true;
+
+    document.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+
+    setTimeout(() => {
+        const opt = QUESTIONS[current].options[idx];
+        Object.entries(opt.scores).forEach(([k, v]) => scores[k] += v);
+        current++;
+        if (current >= QUESTIONS.length) showResult();
+        else renderQ();
+    }, 320);
+}
+
+function showResult() {
+    document.getElementById('progressFill').style.width = '100%';
+
+    const winner = Object.entries(scores).sort((a, b) => b[1] - a[1])[0][0];
+    const f = FOUNDERS[winner];
+
+    document.getElementById('rEmoji').textContent = f.emoji;
+    document.getElementById('rName').textContent = f.name;
+    document.getElementById('rOrgs').textContent = f.orgs;
+    document.getElementById('rDesc').textContent = f.desc;
+
+    const traitsEl = document.getElementById('rTraits');
+    traitsEl.innerHTML = '';
+    f.traits.forEach(t => {
+        const s = document.createElement('span');
+        s.className = 'trait';
+        s.textContent = t;
+        traitsEl.appendChild(s);
+    });
+
+    hide('quizScreen');
+    show('resultScreen');
+}
+
+function retake() {
+    hide('resultScreen');
+    show('startScreen');
+    document.getElementById('progressFill').style.width = '0%';
+}
+
+function shareResult() {
+    const name = document.getElementById('rName').textContent;
+    const orgs = document.getElementById('rOrgs').textContent;
+    const text = `I took the "Which Tech Founder Are You?" quiz and got ${name} (${orgs})! Which founder are you?`;
+
+    if (navigator.share) {
+        navigator.share({ title: 'Which Tech Founder Are You?', text });
+    } else {
+        navigator.clipboard?.writeText(text).then(() => toast('Copied to clipboard!'));
+    }
+}
+
+function toast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+function show(id) {
+    const el = document.getElementById(id);
+    el.style.display = 'block';
+    el.classList.remove('slide-in');
+    void el.offsetWidth;
+    el.classList.add('slide-in');
+}
+
+function hide(id) {
+    document.getElementById(id).style.display = 'none';
+}
+</script>
+</body>
+</html>
